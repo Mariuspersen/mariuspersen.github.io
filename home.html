@@ -1,7 +1,30 @@
 <h1>Marius' Corner</h1>
 <div id="blog">
+    <h2>Turns out making a HTTPS Server is annoying</h2>
+    <h5>pain - 10 March 2025</h5>
+    <p>
+        Had some extensive downtime over the past few months and a lot of strange issues.
+        First of all, good lord the amount of network scrapers appearing in the logs is honestly worrying.
+        Second of all, TCP is a strange beast.
+        A fair amount of stracing and wondering why the server just stopped listening.
+        Why in the world does the server get stuck on some read syscall?
+        <br><br>
+        It was a real headscratcher.
+        Part of my solution that is not really a solution at all was to just throw more threads at the problem.
+        It lead me down a good rabbit hole of testing the new Zig IO interface and finally understanding async and concurrancy to a better level than I understood before.
+        I'm not really qualified to talk about it and give it a proper explaination and would much rather Tsoding do the talking.
+        <br><br>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/JRTLSxGf_6w?si=wUC7Qo9hUjYCS4Pe" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <br><br>
+        The server is working better now, faster responses and it hasn't broken yet ( Yippie! )
+        It's also probably worth checking out the original blogpost that was referenced by Tsoding.
+        I will most likely use it in the future to improve Ztatic even more. It will all depend on what Zig does really.
+        <br><br>
+        <a href="https://blog.netherlabs.nl/articles/2009/01/18/the-ultimate-so_linger-page-or-why-is-my-tcp-not-reliable">The ultimate so_linger page or why is my tcp not reliable</a>
+        
+    </p>
     <h2>This site is now self-hosted!</h2>
-    <h5>A thousand words - 10 November 2025</h5>
+    <h5>Surely this ends well - 10 November 2025</h5>
     <p>
         In my continuing exploration for Zig and all things programming,
         there is one thing I haven't really touched that much and that is networking.
