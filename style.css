@@ -143,17 +143,29 @@ p {
     flex-wrap: wrap;
     align-content: stretch;
     align-items: stretch;
-    justify-content: space-evenly;
+    justify-content: center;
 }
 
 .cv div {
     padding: 10px;
+    margin: 10px
+}
+
+.cv div {
+    border: 5px solid;
+    border-radius: 10px;
+    background-color: var(--secondary-background-color);
+    border-color: var(--secondary-background-color);
 }
 
 .cv p,
 div h2,
 #blog h5,
 div p {
+    width: 600px;
+}
+
+.cv img {
     width: 600px;
 }
 
@@ -165,8 +177,9 @@ div p {
     div p {
         width: 250px;
     }
-
-
+    .cv img {
+        width: 250px;
+    }
 }
 
 @media (max-width: 820px) {
@@ -227,6 +240,10 @@ div p {
     padding: 20px;
     height: 24px;
     cursor: pointer;
+}
+
+.cv h2 a {
+    text-decoration: none;
 }
 
 #blog h2 {
