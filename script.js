@@ -3,12 +3,14 @@ const home_btn = document.getElementById("home");
 const about_btn = document.getElementById("about");
 const project_btn = document.getElementById("projects");
 const cv_btn = document.getElementById("cv");
+const pcbuild_btn = document.getElementById("pcbuild");
 const darkmode_btn = document.getElementById("darkmode");
 const css = document.documentElement.style;
 
 let play_warships;
 let lang_eng_btn;
 let lang_nor_btn;
+let pc_form;
 
 async function get_and_set_content(content_sel) {
     const res = await fetch(content_sel);
@@ -55,6 +57,11 @@ async function load_boatgame() {
     add_game_iframe_to_content();
 }
 
+async function get_pcbuild() {
+    await get_and_set_content("pcbuild-eng.html");
+    await get_and_execute_script("pcbuild.js");
+}
+
 function darkmode() {
     let computed = getComputedStyle(document.documentElement);
     let old_text = computed.getPropertyValue("--text-color")?.trim();
@@ -80,6 +87,7 @@ home_btn.addEventListener('click', get_home);
 about_btn.addEventListener('click', get_about);
 project_btn.addEventListener('click', get_project);
 cv_btn.addEventListener('click', get_cv);
+pcbuild_btn.addEventListener('click', get_pcbuild);
 darkmode_btn.addEventListener('click',darkmode);
 
 const destination = document.location.href.split('/').pop();
@@ -102,6 +110,10 @@ switch(destination) {
     }
     case "#cv": {
         get_cv();
+        break;
+    }
+    case "#pcbuild": {
+        get_pcbuild();
         break;
     }
     default: {
