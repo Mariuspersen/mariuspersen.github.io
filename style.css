@@ -188,34 +188,6 @@ div p {
     }
 }
 
-@media print {
-
-    #footer,
-    #header,
-    #lang-eng,
-    #lang-nor {
-        display: none;
-    }
-
-    body,
-    html {
-        page-break-inside: avoid;
-    }
-
-    * {
-        page-break-before: avoid;
-        page-break-after: avoid;
-    }
-
-
-}
-
-@page {
-    size: 210mm 900mm;
-    margin: 0mm;
-}
-
-
 .cv div h2 {
     margin: 0;
     align-self: center;
@@ -240,6 +212,11 @@ div p {
     padding: 20px;
     height: 24px;
     cursor: pointer;
+    position: sticky;
+    top: 6vh;
+    display: inline-block;
+    background-color: var(--main-background-color);
+    z-index: 5;
 }
 
 .cv h2 a {
@@ -335,4 +312,31 @@ div p {
     #pc-form {
         width: 90%;
     }
+}
+
+@media print {
+
+    #footer,
+    #header,
+    #lang-eng,
+    #lang-nor {
+        display: none;
+    }
+
+    body,
+    html {
+        page-break-inside: avoid;
+    }
+
+    * {
+        page-break-before: avoid;
+        page-break-after: avoid;
+    }
+
+
+}
+
+@page {
+    size: 210mm 900mm;
+    margin: 0mm;
 }
