@@ -31,7 +31,7 @@ pc_form.addEventListener('submit', function (e) {
     const nor = pc_form.dataset.lang == "nor";
     const subject = encodeURIComponent(nor ? "Forespørsel om skreddersydd PC" : "Custom PC inquiry");
     const body = encodeURIComponent(build_mailto_body(pc_form));
-    window.location.href = `mailto:marius_kule@hotmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:marius@mariusalexandersen.no?subject=${subject}&body=${body}`;
 });
 
 lang_eng_btn.addEventListener('click', get_eng_pcbuild);
