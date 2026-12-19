@@ -27,7 +27,7 @@ Bilingual pages (CV, PC Building): two fragments `X-eng.html` / `X-nor.html`, ea
 ## Styling
 
 - Fragments rely on global selectors in `style.css`: `h1`/`h2`/`p` are centered at 40% width; `div p` is 600px.
-- Dark mode is class-based: `:root` holds the dark palette (default), `html.light-mode` holds the light palette, and `darkmode()` in `script.js` toggles the `light-mode` class on `<html>`. New components must use the existing `--*` variables or they will break in one mode. `@media print` hides footer/header/flags.
+- Dark mode works by swapping CSS custom properties at runtime (`darkmode()` in `script.js`). New components must use the existing `--*` variables or they will break in one mode. `@media print` hides footer/header/flags.
 
 ## Repo notes
 

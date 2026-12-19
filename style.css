@@ -10,20 +10,6 @@
     --invert: 1;
 }
 
-/* Light palette. darkmode() in script.js toggles the light-mode class on
-   <html>; the values are the exact swap of the dark defaults above, so the
-   toggle looks the same as before but no longer depends on runtime
-   computed-style read/write (which behaved differently in Firefox). */
-html.light-mode {
-    --text-color: #333333;
-    --main-background-color: #CCCCCC;
-    --blog-background-color: #AAAAAA;
-    --blog-background-secondary: #555555;
-    --secondary-background-color: #e7e7e7;
-    --tertiary-background-color: #181818;
-    --invert: 0;
-}
-
 html,
 body {
     margin: 0;
