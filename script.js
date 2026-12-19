@@ -5,7 +5,6 @@ const project_btn = document.getElementById("projects");
 const cv_btn = document.getElementById("cv");
 const pcbuild_btn = document.getElementById("pcbuild");
 const darkmode_btn = document.getElementById("darkmode");
-const css = document.documentElement.style;
 
 let play_warships;
 let lang_eng_btn;
@@ -63,24 +62,7 @@ async function get_pcbuild() {
 }
 
 function darkmode() {
-    let computed = getComputedStyle(document.documentElement);
-    let old_text = computed.getPropertyValue("--text-color")?.trim();
-    let old_back = computed.getPropertyValue("--main-background-color")?.trim();
-    let old_sec_back = computed.getPropertyValue("--secondary-background-color")?.trim();
-    let old_tert_back = computed.getPropertyValue("--tertiary-background-color")?.trim();
-    let old_invert = computed.getPropertyValue("--invert")?.trim();
-    let old_blog_background = computed.getPropertyValue("--blog-background-color")?.trim();
-    let old_blog_secondary_background = computed.getPropertyValue("--blog-background-secondary")?.trim();
-
-    let new_invert = old_invert == "0" ? "1" : "0";
-
-    css.setProperty("--text-color",old_back);
-    css.setProperty("--main-background-color",old_text);
-    css.setProperty("--secondary-background-color",old_tert_back);
-    css.setProperty("--tertiary-background-color",old_sec_back);
-    css.setProperty("--invert",new_invert);
-    css.setProperty("--blog-background-color",old_blog_secondary_background);
-    css.setProperty("--blog-background-secondary",old_blog_background);
+    document.documentElement.classList.toggle("light-mode");
 }
 
 home_btn.addEventListener('click', get_home);
